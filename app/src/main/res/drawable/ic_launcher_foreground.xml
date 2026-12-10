@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- USB key with a padlock; stays inside the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="1.1"
+        android:scaleY="1.1">
+        <!-- USB connector -->
+        <path
+            android:fillColor="#FFB0BEC5"
+            android:pathData="M46,26h16v12h-16z" />
+        <path
+            android:fillColor="#FF37474F"
+            android:pathData="M49,30h3v3h-3zM56,30h3v3h-3z" />
+        <!-- key body -->
+        <path
+            android:fillColor="#FF263238"
+            android:pathData="M44,36h20a4,4 0,0 1,4 4v36a4,4 0,0 1,-4 4h-20a4,4 0,0 1,-4 -4v-36a4,4 0,0 1,4 -4z" />
+        <!-- padlock shackle -->
+        <path
+            android:pathData="M48.5,56V51a5.5,5.5 0,0 1,11 0V56"
+            android:strokeWidth="3"
+            android:strokeColor="#FFFFC107"
+            android:strokeLineCap="round" />
+        <!-- padlock body with keyhole -->
+        <path
+            android:fillColor="#FFFFC107"
+            android:fillType="evenOdd"
+            android:pathData="M47.5,54h13a2.5,2.5 0,0 1,2.5 2.5v11a2.5,2.5 0,0 1,-2.5 2.5h-13a2.5,2.5 0,0 1,-2.5 -2.5v-11a2.5,2.5 0,0 1,2.5 -2.5zM54,58.3a2.2,2.2 0,1 0,0.01 0zM53.1,60.5h1.8v5h-1.8z" />
+        <!-- lanyard hole -->
+        <path
+            android:fillColor="#FF546E7A"
+            android:pathData="M54,73a2,2 0,1 0,0.01 0z" />
+    </group>
+</vector>
