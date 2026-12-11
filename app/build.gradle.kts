@@ -13,16 +13,30 @@ android {
         applicationId = "io.github.cyrinux.ironkey1001"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "0.1.2"
+    }
+
+    // CI passes the release key through the environment (GitHub secrets);
+    // without it, local builds fall back to the debug key. A debug-signed
+    // APK can't update one signed with the release key, and vice versa.
+    val releaseKeystore = System.getenv("SIGNING_KEYSTORE")?.let(::file)
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = System.getenv("SIGNING_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS") ?: "ironkey1001"
+                keyPassword = System.getenv("SIGNING_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Sideload-only app: release builds are signed with the build
-            // machine's debug key (see README). No key lives in this repo.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 

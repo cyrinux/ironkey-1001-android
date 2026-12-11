@@ -51,11 +51,16 @@ Download `ironkey-1001.apk` from the latest
 `.sha256`, and sideload it. You'll need to allow installing apps from your
 browser or file manager.
 
-The APK is signed with the CI runner's **debug key**. No signing key is stored
-in this repository. As a result:
-- this is a sideload-only app;
-- each release may be signed with a different key, so Android can refuse to
-  update over an older install. If it does, uninstall the old version first.
+Since v0.1.2, releases are signed with a stable release key. Its certificate
+SHA-256 is:
+
+```
+34:11:E6:8F:67:98:E6:A1:31:7D:C8:51:C0:25:7D:47:F4:E4:C5:B0:1B:67:A5:5F:88:38:E3:F4:7B:7E:36:20
+```
+
+Check it with `apksigner verify --print-certs ironkey-1001.apk`. Versions
+before v0.1.2 were signed with throwaway debug keys: uninstall them once
+before installing v0.1.2 or later. Updates then install normally.
 
 Requirements: Android 8.0+ and a phone with USB host (OTG) support, plus a
 USB-OTG adapter or a USB-C-to-A adapter.

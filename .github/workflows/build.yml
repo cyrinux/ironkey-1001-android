@@ -23,8 +23,25 @@ jobs:
       - name: Core tests (protocol, simulated drive, Bulk-Only Transport, FAT)
         run: ./gradlew --no-daemon :core:test
       - name: Build the APK
-        # Release build signed with this runner's debug key: sideload only.
-        run: ./gradlew --no-daemon :app:assembleRelease
+        # Signed with the release key from the repo secrets. Pull requests
+        # from forks get no secrets and fall back to the debug key; tags
+        # must never ship a debug-signed APK.
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -n "$SIGNING_KEYSTORE_B64" ]; then
+            export SIGNING_KEYSTORE="$RUNNER_TEMP/release.jks"
+            printf '%s' "$SIGNING_KEYSTORE_B64" | base64 -d > "$SIGNING_KEYSTORE"
+          elif [ "${GITHUB_REF#refs/tags/}" != "$GITHUB_REF" ]; then
+            echo "::error::release key missing on a tag build"; exit 1
+          fi
+          ./gradlew --no-daemon :app:assembleRelease
+          rm -f "$RUNNER_TEMP/release.jks"
+      - name: Show the signing certificate
+        run: |
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk
       - name: Package
         run: |
           mkdir dist
